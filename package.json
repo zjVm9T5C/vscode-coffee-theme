@@ -1,0 +1,80 @@
+{
+  "name": "coffee-light-theme",
+  "displayName": "Coffee Light / Battle Pass",
+  "description": "Two offline themes plus unlimited Battle Pass level progression with cosmetic XP tracking.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "coffee",
+    "light",
+    "theme",
+    "cappuccino",
+    "battle pass",
+    "neon",
+    "arcade",
+    "progression"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:coffeeLightTheme.addPoints",
+    "onCommand:coffeeLightTheme.showProgress",
+    "onCommand:coffeeLightTheme.resetProgress"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "themes": [
+      {
+        "id": "coffee-light",
+        "label": "Coffee Light",
+        "uiTheme": "vs",
+        "path": "./themes/coffee-light-color-theme.json"
+      },
+      {
+        "id": "battle-pass",
+        "label": "Battle Pass",
+        "uiTheme": "vs-dark",
+        "path": "./themes/battle-pass-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "coffeeLightTheme.addPoints",
+        "title": "Add Points",
+        "category": "Battle Pass"
+      },
+      {
+        "command": "coffeeLightTheme.showProgress",
+        "title": "Show Progress",
+        "category": "Battle Pass"
+      },
+      {
+        "command": "coffeeLightTheme.resetProgress",
+        "title": "Reset Progress",
+        "category": "Battle Pass"
+      }
+    ],
+    "configuration": {
+      "title": "Battle Pass",
+      "properties": {
+        "battlePass.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Award Battle Pass points automatically when a file is saved."
+        },
+        "battlePass.pointsPerSave": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "description": "Points awarded per file save. Set to 0 to disable automatic awards."
+        }
+      }
+    }
+  }
+}
